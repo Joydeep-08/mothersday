@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create Her Surprise 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#d4528c;--rose-light:#f4c0d1;--rose-pale:#fbeaf0;--rose-dark:#72243e;
+  --cream:#fdf8f5;--text:#2c1810;--muted:#9a7b8a;--white:#fff;
+  --radius:16px;--shadow:0 4px 24px rgba(212,82,140,0.1);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+
+/* ── BUILDER ── */
+.builder-page{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.builder-hero{text-align:center;padding:2.5rem 0 2rem}
+.builder-hero h1{font-family:'Playfair Display',serif;font-size:2rem;color:var(--rose-dark);margin-bottom:.5rem}
+.builder-hero p{color:var(--muted);font-size:.95rem}
+
+.step-card{background:var(--white);border-radius:var(--radius);padding:1.75rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--rose);color:#fff;font-size:.85rem;font-weight:500;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.step-card h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.3rem}
+.step-card p.sub{font-size:.85rem;color:var(--muted);margin-bottom:1.25rem}
+
+label.field-label{display:block;font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;margin-top:1rem}
+input[type=text],textarea{width:100%;padding:.75rem 1rem;border:1.5px solid #f0dde8;border-radius:10px;font-family:inherit;font-size:.95rem;color:var(--text);background:#fdfafb;transition:border .2s;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--rose)}
+textarea{resize:vertical;min-height:100px}
+
+/* photo slots */
+.photo-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:.5rem}
+.photo-slot{aspect-ratio:1;border-radius:10px;border:1.5px dashed #f0dde8;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;background:#fdfafb;transition:border-color .2s}
+.photo-slot:hover{border-color:var(--rose)}
+.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-slot .slot-label{font-size:.65rem;color:var(--muted);margin-top:.3rem}
+.photo-slot .remove-btn{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:rgba(212,82,140,.85);color:#fff;border:none;font-size:.7rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+.photo-slot:hover .remove-btn{display:flex}
+.photo-hint{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+.compress-badge{display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:.72rem;padding:.2rem .6rem;border-radius:20px;margin-left:.5rem}
+
+/* balloon messages */
+.msg-row{display:flex;gap:.6rem;margin-top:.5rem}
+.msg-row input{flex:1}
+.btn-add{padding:.65rem 1.1rem;border-radius:10px;border:none;background:var(--rose);color:#fff;font-family:inherit;font-size:.9rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:opacity .2s}
+.btn-add:hover{opacity:.85}
+.msg-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.msg-tag{padding:.4rem .9rem;border-radius:20px;background:var(--rose-pale);color:var(--rose-dark);font-size:.82rem;display:flex;align-items:center;gap:.4rem}
+.msg-tag button{border:none;background:none;color:var(--rose);cursor:pointer;font-size:1rem;line-height:1;padding:0}
+
+/* pay */
+.pay-section{text-align:center;margin-top:2rem}
+.pay-btn{width:100%;padding:1.1rem;border-radius:14px;border:none;background:var(--rose);color:#fff;font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;cursor:pointer;transition:transform .15s,opacity .2s;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.pay-btn:hover{opacity:.9;transform:scale(1.01)}
+.pay-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.pay-note{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+
+/* success */
+.success-card{background:var(--white);border-radius:var(--radius);padding:2rem;margin-top:1.5rem;text-align:center;box-shadow:var(--shadow)}
+.success-card .bow{font-size:2.5rem;margin-bottom:.75rem}
+.success-card h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.5rem}
+.success-card p{color:var(--muted);font-size:.9rem;margin-bottom:1.25rem}
+.link-row{display:flex;gap:.6rem;align-items:center;background:#fdfafb;border:1.5px solid #f0dde8;border-radius:10px;padding:.6rem .9rem;margin-bottom:1rem}
+.link-row span{flex:1;font-size:.82rem;color:var(--rose-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-copy{padding:.5rem 1rem;border-radius:8px;border:none;background:var(--rose);color:#fff;font-size:.82rem;cursor:pointer;flex-shrink:0}
+.btn-open{display:block;width:100%;padding:.9rem;border-radius:12px;border:none;background:var(--rose-dark);color:#fff;font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;margin-bottom:.75rem;transition:opacity .2s}
+.btn-open:hover{opacity:.85}
+.btn-reset{background:none;border:1.5px solid #f0dde8;border-radius:12px;padding:.8rem;width:100%;font-family:inherit;font-size:.9rem;color:var(--rose-dark);cursor:pointer}
+
+/* loading overlay */
+.loading-overlay{position:fixed;inset:0;background:rgba(253,248,245,.92);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.loading-overlay.visible{opacity:1;pointer-events:all}
+.spinner{width:40px;height:40px;border:3px solid var(--rose-light);border-top-color:var(--rose);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--rose-dark)}
+
+/* Razorpay modal */
+.rz-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.rz-overlay.visible{opacity:1;pointer-events:all}
+.rz-modal{background:var(--white);border-radius:20px;max-width:380px;width:100%;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:translateY(20px);transition:transform .3s}
+.rz-overlay.visible .rz-modal{transform:translateY(0)}
+.rz-modal h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.3rem;color:var(--rose-dark)}
+.rz-modal p{font-size:.9rem;color:var(--muted);margin-bottom:1.5rem}
+.rz-amount{display:flex;align-items:center;justify-content:space-between;background:var(--rose-pale);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.rz-amount span:first-child{font-size:.85rem;color:var(--muted)}
+.rz-amount strong{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--rose-dark)}
+.rz-pay-btn{width:100%;padding:.9rem;border-radius:12px;border:none;background:var(--rose);color:#fff;font-family:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:opacity .2s}
+.rz-pay-btn:hover{opacity:.9}
+.rz-cancel{display:block;text-align:center;margin-top:.75rem;font-size:.85rem;color:var(--muted);cursor:pointer;background:none;border:none;font-family:inherit}
+.rz-secure{display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:.75rem;color:var(--muted);margin-top:.75rem}
+
+/* ── VIEW PAGE ── */
+.view-page{display:none;min-height:100vh;position:relative;overflow:hidden}
+.view-page.active{display:block}
+.confetti-bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.confetti-dot{position:absolute;border-radius:50%;animation:float linear infinite}
+@keyframes float{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-100vh) rotate(360deg)}}
+
+/* splash */
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;padding:2rem}
+.splash-circle{width:120px;height:120px;border-radius:50%;background:var(--rose-pale);border:3px solid var(--rose-light);display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:1.5rem;animation:pulse 2s ease-in-out infinite;overflow:hidden}
+.splash-circle img{width:100%;height:100%;object-fit:cover}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.splash h1{font-family:'Playfair Display',serif;font-size:1.8rem;text-align:center;margin-bottom:.4rem}
+.splash h1 em{color:var(--rose);font-style:italic}
+.splash p{color:var(--muted);margin-bottom:2rem;text-align:center}
+.btn-open-surprise{padding:1rem 2.5rem;border-radius:50px;border:none;background:var(--rose);color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;cursor:pointer;box-shadow:0 8px 32px rgba(212,82,140,.25);transition:transform .2s}
+.btn-open-surprise:hover{transform:scale(1.04)}
+
+/* tabs */
+.tabs-wrap{position:relative;z-index:1;padding:1rem 1.25rem 0;max-width:520px;margin:0 auto}
+.tabs{display:flex;background:var(--white);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);gap:.25rem}
+.tab-btn{flex:1;padding:.55rem .4rem;border:none;background:none;border-radius:10px;font-family:inherit;font-size:.72rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.tab-btn span.tab-icon{font-size:1.1rem}
+.tab-btn.active{background:var(--rose-pale);color:var(--rose-dark)}
+.view-content{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+
+/* home tab */
+.home-tab{text-align:center}
+.home-circle{width:140px;height:140px;border-radius:50%;background:var(--rose-pale);border:3px solid var(--rose-light);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;overflow:hidden}
+.home-circle img{width:100%;height:100%;object-fit:cover}
+.occasion-badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--rose-pale);color:var(--rose-dark);border-radius:20px;padding:.4rem 1rem;font-size:.82rem;font-weight:500;margin-bottom:1rem}
+.home-name{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:600;color:var(--text);margin-bottom:.5rem;line-height:1.2}
+
+/* balloons */
+.balloons-title{font-family:'Playfair Display',serif;font-size:1.6rem;text-align:center;margin-bottom:.3rem}
+.balloons-title em{color:var(--rose);font-style:italic}
+.balloons-sub{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+.balloons-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.balloon-item{width:80px;height:110px;cursor:pointer;animation:sway 3s ease-in-out infinite;transform-origin:bottom center;transition:transform .15s}
+.balloon-item:hover{transform:scale(1.1)}
+.balloon-item:nth-child(2){animation-delay:.4s}
+.balloon-item:nth-child(3){animation-delay:.8s}
+.balloon-item:nth-child(4){animation-delay:1.2s}
+.balloon-item:nth-child(5){animation-delay:1.6s}
+.balloon-item.popped{opacity:.35;pointer-events:none;animation:none}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.balloon-svg{width:70px;height:90px;display:block;margin:0 auto}
+.balloon-string{width:1px;height:20px;background:var(--muted);margin:0 auto;opacity:.4}
+
+/* pop modal */
+.pop-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:100;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.pop-overlay.visible{opacity:1;pointer-events:all}
+.pop-modal{background:var(--white);border-radius:20px;padding:2rem;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.15);transform:scale(.85);transition:transform .3s}
+.pop-overlay.visible .pop-modal{transform:scale(1)}
+.pop-photo{width:200px;height:200px;border-radius:16px;object-fit:cover;margin:0 auto 1rem;display:block;box-shadow:0 4px 20px rgba(212,82,140,.15)}
+.pop-message{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--text);margin-bottom:.5rem;line-height:1.5}
+.pop-close{margin-top:1rem;padding:.6rem 1.5rem;border-radius:50px;border:none;background:var(--rose-pale);color:var(--rose-dark);font-family:inherit;font-size:.9rem;cursor:pointer}
+
+/* message tab */
+.msg-tab-title{font-family:'Playfair Display',serif;font-size:1.6rem;text-align:center;margin-bottom:.3rem}
+.msg-tab-title em{color:var(--rose);font-style:italic}
+.msg-tab-sub{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+.final-msg-card{background:var(--white);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow);border-left:4px solid var(--rose-light)}
+.final-msg-card p{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;line-height:1.8;text-align:center;color:var(--text)}
+.footer-occasion{text-align:center;margin-top:1.5rem;font-size:.75rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.footer-flowers{text-align:center;font-size:1.4rem;margin-top:.5rem}
+
+/* music btn */
+.music-btn{position:fixed;bottom:1.5rem;right:1.5rem;z-index:50;width:44px;height:44px;border-radius:50%;background:var(--rose);color:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px rgba(212,82,140,.3);display:none;align-items:center;justify-content:center}
+.music-btn.shown{display:flex}
+
+/* error */
+.error-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1rem}
+.error-screen h2{font-family:'Playfair Display',serif;color:var(--rose-dark)}
+.error-screen p{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOADING OVERLAY ═══════════════ -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">Creating her surprise…</div>
+</div>
+
+<!-- ═══════════════ RAZORPAY MODAL ═══════════════ -->
+<div class="rz-overlay" id="rzOverlay">
+  <div class="rz-modal">
+    <div style="font-size:1.5rem;margin-bottom:.5rem">💐</div>
+    <h3>Almost there!</h3>
+    <p>Pay ₹49 to generate your Mother's Day surprise link</p>
+    <div class="rz-amount">
+      <span>One-time gift creation</span>
+      <strong>₹49</strong>
+    </div>
+    <button class="rz-pay-btn" onclick="initiateRazorpay()">Pay ₹49 with Razorpay</button>
+    <div class="rz-secure">🔒 256-bit SSL · Powered by Razorpay</div>
+    <button class="rz-cancel" onclick="closePayment()">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════ BUILDER PAGE ═══════════════ -->
+<div class="builder-page" id="builderPage">
+  <div class="builder-hero">
+    <div style="font-size:2rem;margin-bottom:.5rem">🌸</div>
+    <h1>Create Her Surprise</h1>
+    <p>A beautiful Mother's Day moment, made by you</p>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <h2>About her</h2>
+    <p class="sub">The basics that make it personal</p>
+    <label class="field-label">Her name *</label>
+    <input type="text" id="herName" placeholder="Priya, Aisha, Sara…" oninput="onNameInput(this.value)"/>
+    <label class="field-label">Your name (optional)</label>
+    <input type="text" id="yourName" placeholder="Who is this from?"/>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <h2>Her photos 📸 <span class="compress-badge">✦ auto-compressed</span></h2>
+    <p class="sub">Up to 5 photos — each revealed when she pops a balloon</p>
+    <div class="photo-slots" id="photoSlots"></div>
+    <p class="photo-hint">✦ Photos are compressed automatically to keep things fast</p>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <h2>Balloon messages 🎈</h2>
+    <p class="sub">She pops each balloon to reveal a sweet message & photo</p>
+    <div class="msg-row">
+      <input type="text" id="msgInput" placeholder="Write your own sweet message…" onkeydown="if(event.key==='Enter')addMsg()"/>
+      <button class="btn-add" onclick="addMsg()">+ Add</button>
+    </div>
+    <div class="msg-tags" id="msgTags"></div>
+    <div style="margin-top:.75rem">
+      <button onclick="loadPresets()" style="background:none;border:none;color:var(--rose);font-size:.82rem;cursor:pointer;font-family:inherit">← Reload sweet presets</button>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <h2>Final message 💌</h2>
+    <p class="sub">The heartfelt note in the last tab — leave blank for a beautiful default</p>
+    <label class="field-label">Your message</label>
+    <textarea id="finalMsg" placeholder="Leave blank and a beautiful message will be written for you…"></textarea>
+  </div>
+
+  <div class="pay-section">
+    <button class="pay-btn" id="payBtn" onclick="openPayment()">✨ Pay ₹49 &amp; Create Her Surprise →</button>
+    <p class="pay-note">🔒 Secure payment via Razorpay · One-time · Link stays live for 7 days</p>
+  </div>
+
+  <!-- Success -->
+  <div id="successSection" style="display:none;margin-top:1.5rem">
+    <div class="success-card">
+      <div class="bow">🎀</div>
+      <h2>Ready to share!</h2>
+      <p>Send this link — she'll tap through all the tabs 💕</p>
+      <div class="link-row">
+        <span id="generatedLink"></span>
+        <button class="btn-copy" onclick="copyLink()">Copy</button>
+      </div>
+      <button class="btn-open" onclick="openPreview()">Open &amp; Preview →</button>
+      <button class="btn-reset" onclick="resetForm()">Make another ↩</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ VIEW PAGE ═══════════════ -->
+<div class="view-page" id="viewPage">
+  <div class="confetti-bg" id="confettiBg"></div>
+
+  <!-- splash -->
+  <div class="splash" id="splashScreen">
+    <div class="splash-circle" id="splashCircle">
+      <span id="splashFlower">🌸</span>
+    </div>
+    <h1>For <em id="splashName">her</em></h1>
+    <p>Someone special made this for you 🌸</p>
+    <button class="btn-open-surprise" onclick="openSurprise()">Open your surprise ✨</button>
+  </div>
+
+  <!-- main -->
+  <div id="mainExperience" style="display:none">
+    <div class="tabs-wrap">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabHome" onclick="showTab('home')">
+          <span class="tab-icon">🏠</span>HOME
+        </button>
+        <button class="tab-btn" id="tabBalloons" onclick="showTab('balloons')">
+          <span class="tab-icon">🎈</span>BALLOONS
+        </button>
+        <button class="tab-btn" id="tabMessage" onclick="showTab('message')">
+          <span class="tab-icon">💌</span>MESSAGE
+        </button>
+      </div>
+    </div>
+
+    <div class="view-content">
+      <!-- HOME -->
+      <div id="tabContentHome" class="home-tab">
+        <div class="occasion-badge">🌸 HAPPY MOTHER'S DAY · 8TH MAY</div>
+        <div class="home-circle" id="homeCircle">
+          <span id="homeDefaultFlower">🌸</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);font-style:italic;margin-bottom:.5rem">To the woman who gave me everything</p>
+        <div class="home-name" id="homeName">—</div>
+        <div style="margin-top:.75rem">
+          <span style="background:var(--rose-pale);color:var(--rose-dark);border-radius:20px;padding:.4rem 1rem;font-size:.82rem;font-weight:500">🌸 Happy Mother's Day 🌸</span>
+        </div>
+      </div>
+
+      <!-- BALLOONS -->
+      <div id="tabContentBalloons" style="display:none">
+        <h2 class="balloons-title">Pop the <em>Balloons</em> 🎈</h2>
+        <p class="balloons-sub">Each one holds a message &amp; photo just for you</p>
+        <div class="balloons-grid" id="balloonsGrid"></div>
+      </div>
+
+      <!-- MESSAGE -->
+      <div id="tabContentMessage" style="display:none">
+        <h2 class="msg-tab-title">A Message <em>For You</em></h2>
+        <p class="msg-tab-sub">From someone who cares deeply about you</p>
+        <div class="final-msg-card">
+          <p id="finalMsgDisplay"></p>
+        </div>
+        <div class="footer-occasion">Happy Mother's Day 💗</div>
+        <div class="footer-flowers">🌸 🌺 🌸</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- error -->
+  <div class="error-screen" id="errorScreen" style="display:none">
+    <div style="font-size:3rem">🥀</div>
+    <h2>This surprise has expired</h2>
+    <p>Surprise links are active for 7 days. Ask them to create a new one!</p>
+  </div>
+
+  <!-- balloon pop modal -->
+  <div class="pop-overlay" id="popOverlay" onclick="closePopModal()">
+    <div class="pop-modal" onclick="event.stopPropagation()">
+      <div style="font-size:2rem;margin-bottom:.75rem">✨</div>
+      <img id="popPhoto" class="pop-photo" src="" style="display:none"/>
+      <p class="pop-message" id="popMsg">—</p>
+      <button class="pop-close" onclick="closePopModal()">Pop another 🎈</button>
+    </div>
+  </div>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">♪</button>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────────────────────
+const RAZORPAY_KEY = 'rzp_live_SmizRaPApu81ZSYOUR_RAZORPAY_KEY'; // 🔑 Replace with your key_id
+const API_BASE = ''; // empty = same origin. e.g. 'https://your-worker.workers.dev'
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let photos = [null,null,null,null,null]; // compressed base64 strings
+let messages = [];
+let presetsLoaded = false;
+let generatedUrl = '';
+
+// ─── IMAGE COMPRESSION ───────────────────────────────────────────────────────
+function compressPhoto(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      const MAX = 700; // max dimension px
+      const scale = Math.min(MAX / img.width, MAX / img.height, 1);
+      const canvas = document.createElement('canvas');
+      canvas.width  = Math.round(img.width  * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(objectUrl);
+      resolve(canvas.toDataURL('image/jpeg', 0.70)); // ~60-100KB per photo
+    };
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); resolve(null); };
+    img.src = objectUrl;
+  });
+}
+
+// ─── PHOTO SLOTS ─────────────────────────────────────────────────────────────
+function renderSlots() {
+  const wrap = document.getElementById('photoSlots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const div = document.createElement('div');
+    div.className = 'photo-slot';
+    div.onclick = () => triggerUpload(i);
+    if (photos[i]) {
+      div.innerHTML = `<img src="${photos[i]}"/><button class="remove-btn" onclick="event.stopPropagation();removePhoto(${i})">×</button>`;
+    } else {
+      div.innerHTML = `<span style="font-size:1.4rem;color:var(--rose-light)">+</span><span class="slot-label">${i===0?'Main':'+'+(i+1)}</span>`;
+    }
+    wrap.appendChild(div);
+  }
+}
+
+async function triggerUpload(i) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    showLoading('Compressing photo…');
+    const compressed = await compressPhoto(f);
+    hideLoading();
+    if (compressed) { photos[i] = compressed; renderSlots(); }
+  };
+  inp.click();
+}
+
+function removePhoto(i) { photos[i] = null; renderSlots(); }
+renderSlots();
+
+// ─── MESSAGES ────────────────────────────────────────────────────────────────
+function renderMsgs() {
+  const wrap = document.getElementById('msgTags');
+  wrap.innerHTML = '';
+  messages.forEach((m, i) => {
+    const div = document.createElement('div');
+    div.className = 'msg-tag';
+    div.innerHTML = `${m}<button onclick="removeMsg(${i})">×</button>`;
+    wrap.appendChild(div);
+  });
+}
+function addMsg() {
+  const v = document.getElementById('msgInput').value.trim();
+  if (!v) return;
+  messages.push(v);
+  document.getElementById('msgInput').value = '';
+  renderMsgs();
+}
+function removeMsg(i) { messages.splice(i, 1); renderMsgs(); }
+
+function getPresets(name) {
+  return [
+    `The strongest woman I know 💪`,
+    `My first home was your arms, ${name} 🤍`,
+    `You are my forever favourite 🌸`,
+    `Thank you for everything, ${name} 🙏`,
+    `I love you more than words can hold 💗`,
+  ];
+}
+function onNameInput(val) {
+  const name = val.trim();
+  if (name && !presetsLoaded) {
+    messages = getPresets(name);
+    presetsLoaded = true;
+    renderMsgs();
+  } else if (name && presetsLoaded) {
+    messages = messages.map(m =>
+      m.replace(/,\s*\S+\s*(🙏|🤍)/gu, (_, emoji) => `, ${name} ${emoji}`)
+    );
+    renderMsgs();
+  } else if (!name) {
+    messages = []; presetsLoaded = false; renderMsgs();
+  }
+}
+function loadPresets() {
+  const name = document.getElementById('herName').value.trim() || 'Maa';
+  messages = getPresets(name); presetsLoaded = true; renderMsgs();
+}
+
+// ─── LOADING ─────────────────────────────────────────────────────────────────
+function showLoading(text='Please wait…') {
+  document.getElementById('loadingText').textContent = text;
+  document.getElementById('loadingOverlay').classList.add('visible');
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('visible');
+}
+
+// ─── PAYMENT ─────────────────────────────────────────────────────────────────
+function openPayment() {
+  const name = document.getElementById('herName').value.trim();
+  if (!name) { alert('Please enter her name first! 🌸'); document.getElementById('herName').focus(); return; }
+  document.getElementById('rzOverlay').classList.add('visible');
+}
+function closePayment() { document.getElementById('rzOverlay').classList.remove('visible'); }
+
+async function initiateRazorpay() {
+  // Dev mode — no key set, skip payment
+  if (!RAZORPAY_KEY || RAZORPAY_KEY === 'YOUR_RAZORPAY_KEY') {
+    closePayment();
+    saveAndGenerate(null, null, null); // no payment proof in dev
+    return;
+  }
+
+  showLoading('Creating order…');
+
+  try {
+    // Step 1 — create order server-side (secret stays on server)
+    const res = await fetch(`${API_BASE}/api/create-order`, { method: 'POST' });
+    const order = await res.json();
+    if (!order.orderId) throw new Error(order.error || 'Order creation failed');
+    hideLoading();
+
+    // Step 2 — open Razorpay with real order_id
+    const opts = {
+      key: RAZORPAY_KEY,
+      amount: order.amount,
+      currency: order.currency,
+      order_id: order.orderId,
+      name: 'Her Surprise',
+      description: "Mother's Day Surprise Link",
+      handler: (response) => {
+        // Step 3 — pass payment proof to save, server will verify signature
+        closePayment();
+        saveAndGenerate(
+          response.razorpay_payment_id,
+          response.razorpay_order_id,
+          response.razorpay_signature
+        );
+      },
+      theme: { color: '#d4528c' },
+    };
+    new Razorpay(opts).open();
+  } catch (e) {
+    hideLoading();
+    alert('Could not start payment: ' + e.message);
+  }
+}
+
+// ─── SAVE TO KV VIA WORKER API ───────────────────────────────────────────────
+async function saveAndGenerate(paymentId, orderId, signature) {
+  const name = document.getElementById('herName').value.trim();
+  const from = document.getElementById('yourName').value.trim();
+  let finalMsg = document.getElementById('finalMsg').value.trim();
+  if (!finalMsg) finalMsg = "If there is one person who has shaped who I am, it is you. Your love has been my shelter, your voice my compass, your hands the safest place I've ever known. On this Mother's Day, I want to say what I don't say enough — thank you. For everything. For every moment. For being you. I love you more than words can hold.";
+  const msgs = messages.length ? messages : getPresets(name || 'Maa');
+
+  const payload = {
+    name, from, finalMsg,
+    messages: msgs,
+    photos: photos.filter(Boolean),
+    paymentId, orderId, signature, // server verifies these
+  };
+
+  showLoading('Saving your surprise…');
+  document.getElementById('payBtn').disabled = true;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!data.id) throw new Error(data.error || 'Unknown error');
+
+    const url = `${window.location.origin}${window.location.pathname}?id=${data.id}`;
+    generatedUrl = url;
+    document.getElementById('generatedLink').textContent = url;
+    document.getElementById('successSection').style.display = 'block';
+    document.getElementById('successSection').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    alert('Something went wrong: ' + e.message);
+  } finally {
+    hideLoading();
+    document.getElementById('payBtn').disabled = false;
+  }
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(generatedUrl).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+  });
+}
+function openPreview() { window.open(generatedUrl, '_blank'); }
+function resetForm() {
+  photos = [null,null,null,null,null]; messages = []; presetsLoaded = false;
+  ['herName','yourName','finalMsg'].forEach(id => document.getElementById(id).value = '');
+  renderSlots(); renderMsgs();
+  document.getElementById('successSection').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── VIEW PAGE ───────────────────────────────────────────────────────────────
+const BALLOON_COLORS = ['#d4528c','#9b59b6','#e74c3c','#3498db','#e67e22'];
+let viewData = null;
+
+async function loadView() {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  if (!id) return;
+
+  document.getElementById('builderPage').style.display = 'none';
+  document.getElementById('viewPage').classList.add('active');
+  showLoading('Loading your surprise…');
+
+  try {
+    const res = await fetch(`${API_BASE}/api/get?id=${id}`);
+    if (res.status === 404) {
+      hideLoading();
+      document.getElementById('splashScreen').style.display = 'none';
+      document.getElementById('errorScreen').style.display = 'flex';
+      return;
+    }
+    viewData = await res.json();
+    hideLoading();
+    document.getElementById('splashName').textContent = viewData.name || 'her';
+    // Show first photo in splash circle if available
+    if (viewData.photos && viewData.photos[0]) {
+      const img = document.createElement('img');
+      img.src = viewData.photos[0];
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+      const circle = document.getElementById('splashCircle');
+      circle.innerHTML = '';
+      circle.appendChild(img);
+    }
+    buildConfetti();
+  } catch (e) {
+    hideLoading();
+    document.getElementById('splashScreen').style.display = 'none';
+    document.getElementById('errorScreen').style.display = 'flex';
+  }
+}
+
+function buildConfetti() {
+  const bg = document.getElementById('confettiBg');
+  const colors = ['#d4528c','#f4c0d1','#fbeaf0','#b5a0c0','#f0a0c8'];
+  for (let i = 0; i < 28; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-dot';
+    const size = 4 + Math.random() * 6;
+    d.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;background:${colors[i%colors.length]};opacity:${.15+Math.random()*.25};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*12}s;width:${size}px;height:${size}px`;
+    bg.appendChild(d);
+  }
+}
+
+function openSurprise() {
+  document.getElementById('splashScreen').style.display = 'none';
+  document.getElementById('mainExperience').style.display = 'block';
+  document.getElementById('musicBtn').classList.add('shown');
+  setupHome();
+  setupBalloons();
+  setupMessage();
+  tryPlayMusic();
+}
+
+function setupHome() {
+  const d = viewData;
+  document.getElementById('homeName').textContent = d.name || '—';
+  if (d.photos && d.photos[0]) {
+    const img = document.createElement('img');
+    img.src = d.photos[0];
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+    const circle = document.getElementById('homeCircle');
+    circle.innerHTML = '';
+    circle.appendChild(img);
+  }
+}
+
+function setupBalloons() {
+  const grid = document.getElementById('balloonsGrid');
+  grid.innerHTML = '';
+  const d = viewData;
+  const msgs = d.messages || [];
+  const count = Math.max(msgs.length, 3);
+  for (let i = 0; i < count; i++) {
+    const msg = msgs[i] || '';
+    const photo = d.photos && d.photos[i] ? d.photos[i] : null;
+    const col = BALLOON_COLORS[i % BALLOON_COLORS.length];
+    const item = document.createElement('div');
+    item.className = 'balloon-item';
+    item.id = `balloon-${i}`;
+    item.innerHTML = `
+      <svg class="balloon-svg" viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="35" cy="38" rx="30" ry="34" fill="${col}"/>
+        <ellipse cx="26" cy="26" rx="9" ry="6" fill="rgba(255,255,255,0.22)"/>
+        <path d="M35 72 Q33 78 35 84 Q37 78 35 72" stroke="${col}" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="balloon-string"></div>`;
+    item.onclick = () => popBalloon(i, msg, photo);
+    grid.appendChild(item);
+  }
+}
+
+function popBalloon(i, msg, photo) {
+  // Mark balloon as popped
+  const balloonEl = document.getElementById(`balloon-${i}`);
+  if (balloonEl) balloonEl.classList.add('popped');
+
+  const photoEl = document.getElementById('popPhoto');
+  document.getElementById('popMsg').textContent = msg;
+  if (photo) {
+    photoEl.src = photo;
+    photoEl.style.display = 'block';
+  } else {
+    photoEl.style.display = 'none';
+  }
+  document.getElementById('popOverlay').classList.add('visible');
+}
+function closePopModal() { document.getElementById('popOverlay').classList.remove('visible'); }
+
+function setupMessage() {
+  document.getElementById('finalMsgDisplay').textContent = viewData.finalMsg || '';
+}
+
+function showTab(tab) {
+  ['home','balloons','message'].forEach(t => {
+    const cap = t.charAt(0).toUpperCase() + t.slice(1);
+    document.getElementById('tabContent' + cap).style.display = t === tab ? '' : 'none';
+    document.getElementById('tab' + cap).classList.toggle('active', t === tab);
+  });
+}
+
+// ─── MUSIC ───────────────────────────────────────────────────────────────────
+// Calm piano — public domain from Pixabay
+const MUSIC_URL = 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3';
+let audio = null;
+let playing = false;
+
+function tryPlayMusic() {
+  if (!audio) { audio = new Audio(MUSIC_URL); audio.loop = true; audio.volume = 0.3; }
+  audio.play().then(() => { playing = true; updateMusicBtn(); }).catch(() => {});
+}
+function toggleMusic() {
+  if (!audio) { audio = new Audio(MUSIC_URL); audio.loop = true; audio.volume = 0.3; }
+  playing ? audio.pause() : audio.play();
+  playing = !playing;
+  updateMusicBtn();
+}
+function updateMusicBtn() {
+  document.getElementById('musicBtn').textContent = playing ? '♪' : '♩';
+}
+
+// ─── BOOT ────────────────────────────────────────────────────────────────────
+loadView();
+</script>
+</body>
+</html>
